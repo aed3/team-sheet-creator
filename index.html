@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Team Sheet Creator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link type="text/css" href="index.css" rel="stylesheet" />
+  </head>
+  <body class="stage-0">
+    <main class="stage-0">
+      <div id="upload-buttons">
+        <input type="file" id="upload-moves" />
+        <input type="file" id="upload-stats" />
+        <label for="upload-moves">
+          <img class="upload-backdrop" src="./lang/eng/upload-moves.png" alt="Upload Moves Picture" />
+          <img class="upload-button" src="./lang/eng/upload-moves-button.png" alt="Upload Moves Picture" />
+        </label>
+        <label for="upload-stats">
+          <img class="upload-backdrop" src="./lang/eng/upload-stats.png" alt="Upload Stats Picture" />
+          <img class="upload-button" src="./lang/eng/upload-stats-button.png" alt="Upload Stats Picture" />
+        </label>
+      </div>
+    </main>
+
+    <main class="stage-1">
+      <div id="loading-symbols">
+        <div class="pokemon t0">
+          <div class="pokemon-name"></div>
+          <div class="pokemon-nature"></div>
+          <div class="pokemon-ability"></div>
+          <div class="pokemon-stat hp"></div>
+          <div class="pokemon-ev hp"></div>
+          <div class="pokemon-item"></div>
+          <div class="pokemon-stat atk"></div>
+          <div class="pokemon-ev atk"></div>
+          <div class="pokemon-move m0"></div>
+          <div class="pokemon-stat def"></div>
+          <div class="pokemon-ev def"></div>
+          <div class="pokemon-move m1"></div>
+          <div class="pokemon-stat spa"></div>
+          <div class="pokemon-ev spa"></div>
+          <div class="pokemon-move m2"></div>
+          <div class="pokemon-stat spd"></div>
+          <div class="pokemon-ev spd"></div>
+          <div class="pokemon-move m3"></div>
+          <div class="pokemon-stat spe"></div>
+          <div class="pokemon-ev spe"></div>
+        </div>
+      </div>
+      <div id="loading-foreground" ></div>
+
+      <div id="warnings">
+        <svg id="loading-spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+          <path d="M286.7 96.1C291.7 113 282.1 130.9 265.2 135.9C185.9 159.5 128.1 233 128.1 320C128.1 426 214.1 512 320.1 512C426.1 512 512.1 426 512.1 320C512.1 233.1 454.3 159.6 375 135.9C358.1 130.9 348.4 113 353.5 96.1C358.6 79.2 376.4 69.5 393.3 74.6C498.9 106.1 576 204 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320C64 204 141.1 106.1 246.9 74.6C263.8 69.6 281.7 79.2 286.7 96.1z"></path>
+        </svg>
+        <div class="warning">🛈 Always double-check results</div>
+        <div class="warning">🛈 Enter species forms manually</div>
+        <div class="warning">🛈 Nicknames prevent species detection</div>
+      </div>
+    </main>
+
+    <main class="stage-2 team-display">
+      <div class="pokemon t0">
+        <div class="autocomplete pokemon-name"><input type="text" placeholder="Species" /></div>
+        <div class="autocomplete pokemon-nature"><input type="text" placeholder="Stat Alignment" /></div>
+        <div class="autocomplete pokemon-ability"><input type="text" placeholder="Ability" /></div>
+        <div class="autocomplete pokemon-stat hp"><input type="number" min=0 max=362 placeholder="HP Stat" /></div>
+        <div class="autocomplete pokemon-ev hp"><input type="number" min=0 max=32 placeholder="HP Points"/></div>
+        <div class="autocomplete pokemon-item"><input type="text" placeholder="Item" /></div>
+        <div class="autocomplete pokemon-stat atk"><input type="number" min=0 max=337 placeholder="Atk Stat" /></div>
+        <div class="autocomplete pokemon-ev atk"><input type="number" min=0 max=32 placeholder="Atk Points" /></div>
+        <div class="autocomplete pokemon-move m0"><input type="text" placeholder="Move" /></div>
+        <div class="autocomplete pokemon-stat def"><input type="number" min=0 max=337  placeholder="Def Stat" /></div>
+        <div class="autocomplete pokemon-ev def"><input type="number" min=0 max=32 placeholder="Def Points" /></div>
+        <div class="autocomplete pokemon-move m1"><input type="text" placeholder="Move" /></div>
+        <div class="autocomplete pokemon-stat spa"><input type="number" min=0 max=337 placeholder="Sp.A Stat" /></div>
+        <div class="autocomplete pokemon-ev spa"><input type="number" min=0 max=32 placeholder="Sp.A Points" /></div>
+        <div class="autocomplete pokemon-move m2"><input type="text" placeholder="Move" /></div>
+        <div class="autocomplete pokemon-stat spd"><input type="number" min=0 max=337 placeholder="Sp.D Stat" /></div>
+        <div class="autocomplete pokemon-ev spd"><input type="number" min=0 max=32 placeholder="Sp.D Points" /></div>
+        <div class="autocomplete pokemon-move m3"><input type="text" placeholder="Move" /></div>
+        <div class="autocomplete pokemon-stat spe"><input type="number" min=0 max=337 placeholder="Spe Stat" /></div>
+        <div class="autocomplete pokemon-ev spe"><input type="number" min=0 max=32 placeholder="Spe Points" /></div>
+      </div>
+    </main>
+
+    <footer class="stage-0">
+      <button class="button" id="start-create">Create Team Sheet</button>
+    </footer>
+
+    <footer class="stage-2">
+      <div class="button" id="open-share">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+          <path d="M416.5 88L416.5 160L352.5 160C273 160 208.5 224.5 208.5 304C208.5 397.4 291.3 438.8 309.1 446.6C311.3 447.6 313.7 448 316.2 448L318.7 448C328.5 448 336.5 440 336.5 430.2C336.5 421.9 330.6 414.7 323.7 409.9C314.8 403.7 304.5 391.7 304.5 369.4C304.5 324.4 341 287.9 386 287.9L416.5 287.9L416.5 359.9C416.5 369.6 422.3 378.4 431.3 382.1C440.3 385.8 450.6 383.8 457.5 376.9L593.5 240.9C602.9 231.5 602.9 216.3 593.5 207L457.5 71C450.6 64.1 440.3 62.1 431.3 65.8C422.3 69.5 416.5 78.3 416.5 88zM144.5 160C100.3 160 64.5 195.8 64.5 240L64.5 496C64.5 540.2 100.3 576 144.5 576L400.5 576C444.7 576 480.5 540.2 480.5 496L480.5 464C480.5 446.3 466.2 432 448.5 432C430.8 432 416.5 446.3 416.5 464L416.5 496C416.5 504.8 409.3 512 400.5 512L144.5 512C135.7 512 128.5 504.8 128.5 496L128.5 240C128.5 231.2 135.7 224 144.5 224L160.5 224C178.2 224 192.5 209.7 192.5 192C192.5 174.3 178.2 160 160.5 160L144.5 160z"/>
+        </svg>
+      </div>
+      <div class="button" id="open-print">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+          <path d="M128 128C128 92.7 156.7 64 192 64L405.5 64C422.5 64 438.8 70.7 450.8 82.7L493.3 125.2C505.3 137.2 512 153.5 512 170.5L512 208L128 208L128 128zM64 320C64 284.7 92.7 256 128 256L512 256C547.3 256 576 284.7 576 320L576 416C576 433.7 561.7 448 544 448L512 448L512 512C512 547.3 483.3 576 448 576L192 576C156.7 576 128 547.3 128 512L128 448L96 448C78.3 448 64 433.7 64 416L64 320zM192 480L192 512L448 512L448 416L192 416L192 480zM520 336C520 322.7 509.3 312 496 312C482.7 312 472 322.7 472 336C472 349.3 482.7 360 496 360C509.3 360 520 349.3 520 336z"/>
+        </svg>
+      </div>
+      <div class="button" id="open-copy">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+          <path d="M288 64C252.7 64 224 92.7 224 128L224 384C224 419.3 252.7 448 288 448L480 448C515.3 448 544 419.3 544 384L544 183.4C544 166 536.9 149.3 524.3 137.2L466.6 81.8C454.7 70.4 438.8 64 422.3 64L288 64zM160 192C124.7 192 96 220.7 96 256L96 512C96 547.3 124.7 576 160 576L352 576C387.3 576 416 547.3 416 512L416 496L352 496L352 512L160 512L160 256L176 256L176 192L160 192z"/>
+        </svg>
+      </div>
+    </footer>
+
+    <section id="modal" class="stage-2 hidden">
+      <div id="share" class="modal-content">
+      </div>
+      <div id="print" class="modal-content">
+        <h2>Download Team Sheets</h2>
+        <button id="print-opponent" class="button">Opponent Team Sheet</button>
+        <button id="print-staff" class="button">Staff Team Sheet</button>
+        <h3>Enter Sheet Header Info (Optional)</h3>
+        <input id="pName" type="text" placeholder="Player Name"/>
+        <input id="tName" type="text" placeholder="Trainer Name in Game"/>
+        <input id="bName" type="text" placeholder="Battle Team Number / Name"/>
+        <input id="sName" type="text" placeholder="Switch Profile Name"/>
+        <input id="pID" type="text" placeholder="Player ID"/>
+        <input id="sID" type="text" placeholder="Support ID"/>
+        <select id="division">
+          <option value="" disabled selected>Age Division</option>
+          <option value="Junior">Junior</option>
+          <option value="Senior">Senior</option>
+          <option value="Master">Master</option>
+        </select>
+        <input id="bDay"  type="text" onfocus="(this.type='date')" onblur="(this.type='text')" type="date" placeholder="Date of Birth">
+      </div>
+      <div id="copy" class="modal-content">
+      </div>
+    </section>
+
+    <div class="hidden">
+      <img id="i0-src" />
+      <img id="i1-src" />
+      <img id="nature-up" src="./images/nature-up.png" />
+      <img id="nature-down" src="./images/nature-down.png" />
+      <canvas id="i0-processed"></canvas>
+      <canvas id="i1-processed"></canvas>
+      <canvas id="i0-processed-alt"></canvas>
+      <canvas id="i1-processed-alt"></canvas>
+    </div>
+    <script type="text/javascript" async src="./external/opencv.js"></script>
+    <script type="text/javascript" async src="./external/fuse.min.js"></script>
+    <script type="text/javascript" async src="./external/qrcode.min.js"></script>
+    <script type="text/javascript" async src="./external/pdf-lib.min.js"></script>
+    <script type="text/javascript" src="./external/tesseract.min.js"></script>
+
+    <script type="text/javascript" src="./scripts/index.js"></script>
+    <script type="text/javascript" async src="./scripts/parseImages.js"></script>
+    <script type="text/javascript" async src="./scripts/createPDFs.js"></script>
+    <script type="text/javascript" async src="./scripts/createQrCode.js"></script>
+    <script type="text/javascript" async src="./scripts/createPaste.js"></script>
+
+    <script type="text/javascript" async src="./lang/eng/abilities.js"></script>
+    <script type="text/javascript" async src="./lang/eng/items.js"></script>
+    <script type="text/javascript" async src="./lang/eng/moves.js"></script>
+    <script type="text/javascript" async src="./lang/eng/natures.js"></script>
+    <script type="text/javascript" async src="./lang/eng/species.js"></script>
+  </body>
+</html>

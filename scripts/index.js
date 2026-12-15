@@ -1,0 +1,183 @@
+const TEAM = Array.from({length: 6}, () => {
+  const statsTable = {hp: null, atk: null, def: null, spa: null, spd: null, spe: null};
+  return {
+    name: null,
+    item: null,
+    ability: null,
+    nature: null,
+    moves: new Array(4).fill(null),
+    stats: statsTable,
+    evs: {...statsTable},
+  };
+});
+
+const FUSE_INSTANCES = {};
+
+/** @param {HTMLInputElement} input **/
+function autocomplete(input, kind) {
+  if (!FUSE_INSTANCES[kind]) {
+    let list = [];
+    switch (kind) {
+      case 'moves': list = MOVE_NAMES.map(([name]) => name); break;
+      case 'items': list = ITEM_NAMES.map(([name]) => name); break;
+      case 'abilities': list = ABILITY_NAMES.map(([name]) => name); break;
+      case 'species': list = SPECIES_NAMES.map(([name]) => name); break;
+      case 'natures': list = Object.values(NATURE_NAMES).flatMap(obj => Object.values(obj)); break;
+    }
+
+    FUSE_INSTANCES[kind] = {list, fuse: new Fuse(list)};
+  }
+
+  let currentFocus;
+  input.value = '';
+  const options = FUSE_INSTANCES[kind];
+  const parent = input.parentElement;
+  const directClasses = parent.classList.toString();
+  const parentClasses = parent.parentElement.classList.toString();
+  const id = [directClasses, parentClasses, 'autocomplete-list'].map(classes => classes.replaceAll(' ', '_')).join('_');
+
+  const pokemon = TEAM[parentClasses.at(-1)];
+  let updateTeam;
+  switch (kind) {
+    case 'moves': updateTeam = () => pokemon.moves[directClasses.at(-1)] = input.value; break;
+    case 'items': updateTeam = () => pokemon.item = input.value; break;
+    case 'abilities': updateTeam = () => pokemon.ability = input.value; break;
+    case 'species': updateTeam = () => pokemon.name = input.value; break;
+    case 'natures': updateTeam = () => pokemon.nature = input.value; break;
+  }
+
+  input.addEventListener('input', () => {
+    const val = input.value;
+    closeAllLists();
+    if (!val) {
+      return false;
+    }
+    currentFocus = -1;
+    const listEle = document.createElement('div');
+    listEle.id = id;
+    listEle.classList.add('autocomplete-items');
+    input.parentElement.appendChild(listEle);
+
+    const suggestions = options.fuse.search(val).slice(0, 10);
+    for (const {item} of suggestions) {
+      const suggestionEle = document.createElement('div');
+      suggestionEle.innerHTML = item;
+      suggestionEle.innerHTML += `<input type='hidden' value='${item}'>`;
+      suggestionEle.addEventListener('click', () => {
+        input.value = suggestionEle.getElementsByTagName('input')[0].value;
+        changeValue();
+        closeAllLists();
+      });
+      listEle.appendChild(suggestionEle);
+    }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    const listEle = document.getElementById(id);
+    const listItems = listEle?.getElementsByTagName('div');
+
+    if (e.key === 'ArrowDown') {
+      currentFocus++;
+      addActive(listItems);
+    }
+    else if (e.key === 'ArrowUp') {
+      currentFocus--;
+      addActive(listItems);
+    }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (currentFocus > -1) {
+        if (listItems) listItems[currentFocus].click();
+      }
+    }
+  });
+
+  function changeValue() {
+    const value = input.value;
+    const match = options.list.find(option => option.toLowerCase() === value?.toLowerCase());
+    updateTeam();
+
+    if (match) {
+      input.classList.remove('maybe');
+    }
+    else {
+      input.classList.add('maybe');
+    }
+  }
+
+  input.addEventListener('change', changeValue);
+
+  function addActive(listItems) {
+    if (!listItems) return;
+    removeActive(listItems);
+    if (currentFocus >= listItems.length) currentFocus = 0;
+    if (currentFocus < 0) currentFocus = (listItems.length - 1);
+    listItems[currentFocus].classList.add('autocomplete-active');
+  }
+
+  function removeActive(listItems) {
+    for (const item of listItems) {
+      item.classList.remove('autocomplete-active');
+    }
+  }
+
+  function closeAllLists(element) {
+    for (const item of document.getElementsByClassName('autocomplete-items')) {
+      if (element != item && element != input) {
+        item.parentNode.removeChild(item);
+      }
+    }
+  }
+}
+
+/** @param {HTMLInputElement} input **/
+function setStateChangeEvent(input, kind) {
+  input.value = '';
+  const teamIndex = input.parentElement.parentElement.classList.toString().at(-1);
+  const statName = input.parentElement.classList.toString().split(' ').at(-1);
+  input.addEventListener('change', () => {
+    let value = parseInt(input.value, 10);
+    if (isNaN(value)) value = null;
+    TEAM[teamIndex][kind][statName] = value;
+  });
+}
+
+function createPokemonElements(stage) {
+  const pokemon = document.querySelectorAll(`main.stage-${stage} .pokemon`);
+  const base = pokemon.item(0);
+  const parent = base.parentElement;
+  for (let i = pokemon.length; i < 6; i++) {
+    const newLoadingPokemon = base.cloneNode(true);
+    newLoadingPokemon.classList.replace('t0', 't' + i);
+    parent.lastElementChild.after(newLoadingPokemon);
+  }
+
+  if (stage === 2) {
+    const moveInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-move input`);
+    const itemInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-item input`);
+    const abilityInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-ability input`);
+    const nameInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-name input`);
+    const natureInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-nature input`);
+    const statInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-stat input`);
+    const evInputs = document.querySelectorAll(`main.stage-${stage} .pokemon .pokemon-ev input`);
+
+    moveInputs.forEach(input => autocomplete(input, 'moves'));
+    itemInputs.forEach(input => autocomplete(input, 'items'));
+    abilityInputs.forEach(input => autocomplete(input, 'abilities'));
+    nameInputs.forEach(input => autocomplete(input, 'species'));
+    natureInputs.forEach(input => autocomplete(input, 'natures'));
+
+    statInputs.forEach(input => setStateChangeEvent(input, 'stats'));
+    evInputs.forEach(input => setStateChangeEvent(input, 'evs'));
+  }
+}
+
+const modal = document.getElementById('modal');
+document.getElementById('open-share').onclick = () => { modal.classList.value = 'stage-2 share'; };
+document.getElementById('open-print').onclick = () => { modal.classList.value = 'stage-2 print'; };
+document.getElementById('open-copy').onclick = () => { modal.classList.value = 'stage-2 copy'; };
+window.addEventListener('click', event => {
+  if (event.target === modal) {
+    modal.classList.value = 'stage-2 hidden';
+  }
+});
