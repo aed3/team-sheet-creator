@@ -12,5 +12,5 @@ I threw this together in a weekend, so I didn't get to solving the two biggest l
 Both of those problems could be resolved from looking at the Pokemon's sprite, but that wasn't working reliably. Until that works, manually entering that data after the rest of the detection is done will work fine.
 
 ## Main To-Dos:
-- [ ] The `share` screen that creates a link and QR code to this web page with the team's info filled in.
+- [X] The `share` screen that creates a link and QR code to this web page with the team's info filled in.
 - [ ] The `copy` screen that exports the data into a PokePaste format.

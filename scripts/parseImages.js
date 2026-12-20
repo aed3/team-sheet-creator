@@ -60,7 +60,7 @@ async function createScheduler(whitelist) {
 let textScheduler = createScheduler('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-& ');
 /** @type {Tesseract.Scheduler} **/
 let numberScheduler = createScheduler('0123456789');
-let speciesDisplayNames;
+let speciesMatchNames, itemMatchNames, abilityMatchNames, moveMatchNames;
 
 /** @param {cv.Mat} mat **/
 function findContours(mat) {
@@ -332,7 +332,7 @@ function getNatures(page, imageIndex) {
       roi.delete();
     }
 
-    const nature = NATURE_NAMES[statMaxPlus][statMaxMinus];
+    const nature = NATURE_TABLE[statMaxPlus][statMaxMinus];
     const selector = `.pokemon.t${i} .pokemon-nature`;
     TEAM[i].nature = nature;
     document.querySelector('#loading-symbols ' + selector).classList.add('good');
@@ -427,33 +427,34 @@ function stringDistance(a, b) {
 }
 
 function findClosest(word, options) {
-  word = word?.trim();
+  word = word?.trim().toLowerCase();
   if (!word) {
-    return '';
+    return -1;
   }
 
   let lowestDistance = Infinity;
-  let closestWord;
-  for (const option of options) {
-    const distance = stringDistance(word, option[0]);
+  let closestIndex;
+  for (let i = 0; i < options.length; i++) {
+    const option = options[i];
+    const distance = stringDistance(word, option);
     if (!distance) {
-      return option[0];
+      return i;
     }
     if (distance < lowestDistance) {
       lowestDistance = distance;
-      closestWord = option[0];
+      closestIndex = i;
     }
   }
 
-  if (closestWord.length / 3 > lowestDistance) {
-    return closestWord;
+  if (options[closestIndex]?.length / 3 > lowestDistance) {
+    return closestIndex;
   }
-  return '';
+  return -1;
 }
 
 /** @param {Tesseract.Line[]} lines **/
-function processOneRowOCR(lines, action, options) {
-  const match = findClosest(lines?.[0]?.text, options);
+function processOneRowOCR(lines, action, options, realNames) {
+  const match = realNames[findClosest(lines?.[0]?.text, options)];
   const selector = `.pokemon.t${action.teamIndex} .pokemon-${action.kind}`;
   if (match) {
     TEAM[action.teamIndex][action.kind] = match;
@@ -464,22 +465,22 @@ function processOneRowOCR(lines, action, options) {
 
 /** @param {Tesseract.Line[]} lines **/
 function processNameOCR(lines, action) {
-  return processOneRowOCR(lines, action, speciesDisplayNames);
+  return processOneRowOCR(lines, action, speciesMatchNames, SPECIES_NAMES);
 }
 
 /** @param {Tesseract.Line[]} lines **/
 function processItemOCR(lines, action) {
-  return processOneRowOCR(lines, action, ITEM_NAMES);
+  return processOneRowOCR(lines, action, itemMatchNames, ITEM_NAMES);
 }
 
 /** @param {Tesseract.Line[]} lines **/
 function processAbilityOCR(lines, action) {
-  return processOneRowOCR(lines, action, ABILITY_NAMES);
+  return processOneRowOCR(lines, action, abilityMatchNames, ABILITY_NAMES);
 }
 
 /** @param {Tesseract.Line[]} lines **/
 function processMovesOCR(lines, action) {
-  const match = findClosest(lines?.[0]?.text, MOVE_NAMES);
+  const match = MOVE_NAMES[findClosest(lines?.[0]?.text, moveMatchNames)];
   const selector = `.pokemon.t${action.teamIndex} .pokemon-move.m${action.index}`;
 
   if (match) {
@@ -581,7 +582,10 @@ async function parseImages() {
   cv = (cv instanceof Promise) ? await cv : cv;
   textScheduler = (textScheduler instanceof Promise) ? await textScheduler : textScheduler;
   numberScheduler = (numberScheduler instanceof Promise) ? await numberScheduler : numberScheduler;
-  speciesDisplayNames = SPECIES_NAMES.map(species => [species[0].split('-')[0], species[1]]);
+  speciesMatchNames = SPECIES_NAMES.map(species => species.split('-')[0].toLowerCase());
+  itemMatchNames = ITEM_NAMES.map(item => item.toLowerCase());
+  abilityMatchNames = ABILITY_NAMES.map(ability => ability.toLowerCase());
+  moveMatchNames = MOVE_NAMES.map(move => move.toLowerCase());
 
   const indexes = [0, 1];
 
@@ -674,14 +678,11 @@ async function parseImages() {
 
 const startButton = document.getElementById('start-create');
 
-function startStage2() {
-}
-
 ['upload-moves', 'upload-stats'].forEach((id, i) => {
   const inputElement = document.getElementById(id);
   const uploadButton = document.querySelector(`[for=${id}] .upload-button`);
   const imageSource = document.getElementById(`i${i}-src`);
-  inputElement.addEventListener('change', (e) => { imageSource.src = URL.createObjectURL(e.target.files[0]); });
+  inputElement.addEventListener('change', (e) => imageSource.src = URL.createObjectURL(e.target.files[0]));
 
   imageSource.onload = () => {
     startButton.classList.add(`i${i}-ready`);
@@ -697,12 +698,26 @@ startButton.onclick = () => {
 
   createPokemonElements(1);
   createPokemonElements(2);
-  document.body.classList.replace('stage-0', 'stage-1');
+  for (const warning of document.getElementsByClassName('warning')) {
+    warning.innerHTML =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000">
+<path d="M11,17h2V11H11v6Zm1.71-8.29Q13,8.42 13,8q0-0.43-0.29-0.71T12,7T11.29,7.29T11,8q0,0.42 0.29,0.71T12,9t0.71-0.29ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/>
+</svg>` +
+      warning.innerHTML;
+  }
+  document.body.classList.value = 'stage-1';
 
-  setTimeout(() => parseImages().finally(() => document.body.classList.replace('stage-1', 'stage-2')), 10);
+  setTimeout(() => parseImages().finally(() => {
+    const changeEvent = new CustomEvent('change');
+    for (const inputElement of document.getElementsByTagName('input')) {
+      inputElement.dispatchEvent(changeEvent);
+    }
+    document.body.classList.value = 'stage-2';
+  }),
+    10);
 };
 
 startButton.ondblclick = () => {
   createPokemonElements(2);
-  document.body.classList.replace('stage-0', 'stage-2');
+  document.body.classList.value = 'stage-2';
 };

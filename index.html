@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link type="text/css" href="index.css" rel="stylesheet" />
   </head>
-  <body class="stage-0">
+  <body class="start">
     <main class="stage-0">
       <div id="upload-buttons">
         <input type="file" id="upload-moves" />
@@ -54,9 +54,9 @@
           <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
           <path d="M286.7 96.1C291.7 113 282.1 130.9 265.2 135.9C185.9 159.5 128.1 233 128.1 320C128.1 426 214.1 512 320.1 512C426.1 512 512.1 426 512.1 320C512.1 233.1 454.3 159.6 375 135.9C358.1 130.9 348.4 113 353.5 96.1C358.6 79.2 376.4 69.5 393.3 74.6C498.9 106.1 576 204 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320C64 204 141.1 106.1 246.9 74.6C263.8 69.6 281.7 79.2 286.7 96.1z"></path>
         </svg>
-        <div class="warning">🛈 Always double-check results</div>
-        <div class="warning">🛈 Enter species forms manually</div>
-        <div class="warning">🛈 Nicknames prevent species detection</div>
+        <div class="warning">Always double-check results</div>
+        <div class="warning">Enter species forms manually</div>
+        <div class="warning">Nicknames prevent species detection</div>
       </div>
     </main>
 
@@ -82,6 +82,19 @@
         <div class="autocomplete pokemon-move m3"><input type="text" placeholder="Move" /></div>
         <div class="autocomplete pokemon-stat spe"><input type="number" min=0 max=337 placeholder="Spe Stat" /></div>
         <div class="autocomplete pokemon-ev spe"><input type="number" min=0 max=32 placeholder="Spe Points" /></div>
+      </div>
+    </main>
+
+    <main class="stage-3 team-display">
+      <div class="pokemon t0">
+        <div class="label">Name</div><div class="pokemon-name view-info"></div>
+        <div class="label">Alignment</div><div class="pokemon-nature view-info"></div>
+        <div class="label">Ability</div><div class="pokemon-ability view-info"></div>
+        <div class="label">Item</div><div class="pokemon-item view-info"></div>
+        <div class="label">Move 1</div><div class="pokemon-move m0 view-info"></div>
+        <div class="label">Move 2</div><div class="pokemon-move m1 view-info"></div>
+        <div class="label">Move 3</div><div class="pokemon-move m2 view-info"></div>
+        <div class="label">Move 4</div><div class="pokemon-move m3 view-info"></div>
       </div>
     </main>
 
@@ -112,6 +125,10 @@
 
     <section id="modal" class="stage-2 hidden">
       <div id="share" class="modal-content">
+        <h2>Share Link</h2>
+        <div id="qrcode"></div>
+        <h3>Scan QR code or use this link to share the opponent view of this team sheet.</h3>
+        <p id="link"></p>
       </div>
       <div id="print" class="modal-content">
         <h2>Download Team Sheets</h2>
@@ -130,9 +147,12 @@
           <option value="Senior">Senior</option>
           <option value="Master">Master</option>
         </select>
-        <input id="bDay"  type="text" onfocus="(this.type='date')" onblur="(this.type='text')" type="date" placeholder="Date of Birth">
+        <input id="bDay" type="text" onfocus="(this.type='date')" onblur="(this.type='text')" type="date" placeholder="Date of Birth">
       </div>
       <div id="copy" class="modal-content">
+      </div>
+      <div id="open-sheet" class="modal-content">
+        <button class="button">Open Team Sheet</button>
       </div>
     </section>
 
@@ -152,16 +172,16 @@
     <script type="text/javascript" async src="./external/pdf-lib.min.js"></script>
     <script type="text/javascript" src="./external/tesseract.min.js"></script>
 
+    <script type="text/javascript" src="./lang/eng/abilities.js"></script>
+    <script type="text/javascript" src="./lang/eng/items.js"></script>
+    <script type="text/javascript" src="./lang/eng/moves.js"></script>
+    <script type="text/javascript" src="./lang/eng/natures.js"></script>
+    <script type="text/javascript" src="./lang/eng/species.js"></script>
+
     <script type="text/javascript" src="./scripts/index.js"></script>
+    <script type="text/javascript" src="./scripts/createQrCode.js"></script>
     <script type="text/javascript" async src="./scripts/parseImages.js"></script>
     <script type="text/javascript" async src="./scripts/createPDFs.js"></script>
-    <script type="text/javascript" async src="./scripts/createQrCode.js"></script>
     <script type="text/javascript" async src="./scripts/createPaste.js"></script>
-
-    <script type="text/javascript" async src="./lang/eng/abilities.js"></script>
-    <script type="text/javascript" async src="./lang/eng/items.js"></script>
-    <script type="text/javascript" async src="./lang/eng/moves.js"></script>
-    <script type="text/javascript" async src="./lang/eng/natures.js"></script>
-    <script type="text/javascript" async src="./lang/eng/species.js"></script>
   </body>
 </html>
