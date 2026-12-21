@@ -1,5 +1,5 @@
-const TEAM = Array.from({ length: 6 }, () => {
-  const statsTable = { hp: null, atk: null, def: null, spa: null, spd: null, spe: null };
+const TEAM = Array.from({length: 6}, () => {
+  const statsTable = {hp: null, atk: null, def: null, spa: null, spd: null, spe: null};
   return {
     name: null,
     item: null,
@@ -7,7 +7,7 @@ const TEAM = Array.from({ length: 6 }, () => {
     nature: null,
     moves: new Array(4).fill(null),
     stats: statsTable,
-    evs: { ...statsTable },
+    evs: {...statsTable},
   };
 });
 
@@ -26,7 +26,7 @@ function autocomplete(input, kind) {
       case 'natures': list = NATURE_NAMES; break;
     }
 
-    FUSE_INSTANCES[kind] = { list: list.map(name => name.toLowerCase()), fuse: new Fuse(list) };
+    FUSE_INSTANCES[kind] = {list: list.map(name => name.toLowerCase()), fuse: new Fuse(list)};
   }
 
   let currentFocus;
@@ -58,7 +58,7 @@ function autocomplete(input, kind) {
     input.parentElement.appendChild(listEle);
 
     const suggestions = options.fuse.search(input.value).slice(0, 10);
-    for (const { item } of suggestions) {
+    for (const {item} of suggestions) {
       const suggestionEle = document.createElement('div');
       suggestionEle.innerHTML = item;
       suggestionEle.innerHTML += `<input type='hidden' value='${item}'>`;
@@ -205,7 +205,10 @@ document.getElementById('open-share').onclick = () => {
   modal.classList.value = 'stage-2 share';
 };
 document.getElementById('open-print').onclick = () => modal.classList.value = 'stage-2 print';
-document.getElementById('open-copy').onclick = () => modal.classList.value = 'stage-2 copy';
+document.getElementById('open-copy').onclick = () => {
+  setPasteText();
+  modal.classList.value = 'stage-2 copy';
+};
 
 window.addEventListener('click', event => {
   if (event.target === modal) {

@@ -380,25 +380,20 @@ main.stage-3 {
   background-color: rgba(0,0,0,0.4);
 
   &.stage-3 {
-    background-color: rgba(0,0,0,0.9);
+    background-color: #000;
   }
 
   .modal-content {
     opacity: 0;
     display: none;
-    position: relative;
-    width: 75%;
-    min-height: 75%;
+    position: absolute;
     top: 10%;
-    left: 7.5%;
+    bottom: 10%;
+    left: 10%;
+    right: 10%;
     box-shadow: 0px 0px 5px #000;
     background-color: #fff;
     border-radius: 10px;
-    margin-bottom: 5%;
-
-    @media (min-width: 768px) {
-      top: 5%;
-    }
   }
 
   &.share #share, &.print #print, &.copy #copy, &.stage-3 #open-sheet {
@@ -461,23 +456,47 @@ main.stage-3 {
     div {
       position: relative;
       margin: auto;
-      margin-bottom: auto;
       width: min-content;
-      height: min(50vh, 80%);
       margin-bottom: 2.5%;
     }
 
-    p {
-      width: 100%;
-      overflow-wrap: break-word;
-      outline: 2px solid #000;
-      outline-offset: 10px;
-      font-size: 1.25em;
+    textarea {
       text-align: center;
-      color: #0b1425;
-      margin-top: 15px;
-      float: left;
     }
+  }
+
+  #copy {
+    h2 {
+      margin-bottom: 2.5%;
+    }
+
+    textarea {
+      text-align: left;
+      font-weight: normal !important;
+      font-size: 16px;
+      max-height: 70%;
+      border-radius: 0;
+    }
+
+  }
+
+  #share button, #copy button {
+    width: 100%;
+    box-shadow: unset;
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+  }
+
+  textarea {
+    width: 100%;
+    field-sizing: content;
+    font-family: mono !important;
+    overflow-wrap: break-word;
+    font-size: 1.25em;
+    color: #0b1425;
+    margin-top: 15px;
+    resize: none;
+    box-sizing: border-box;
   }
 }
 

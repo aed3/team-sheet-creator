@@ -128,7 +128,8 @@
         <h2>Share Link</h2>
         <div id="qrcode"></div>
         <h3>Scan QR code or use this link to share the opponent view of this team sheet.</h3>
-        <p id="link"></p>
+        <textarea readonly id="link"></textarea>
+        <button class="button">Add to Clipboard</button>
       </div>
       <div id="print" class="modal-content">
         <h2>Download Team Sheets</h2>
@@ -150,6 +151,9 @@
         <input id="bDay" type="text" onfocus="(this.type='date')" onblur="(this.type='text')" type="date" placeholder="Date of Birth">
       </div>
       <div id="copy" class="modal-content">
+        <h2>Copy Team</h2>
+        <textarea readonly></textarea>
+        <button class="button">Add to Clipboard</button>
       </div>
       <div id="open-sheet" class="modal-content">
         <button class="button">Open Team Sheet</button>

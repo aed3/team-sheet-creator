@@ -11,6 +11,6 @@ I threw this together in a weekend, so I didn't get to solving the two biggest l
 - If the Pokemon has multiple forms, that form will not be detected.
 Both of those problems could be resolved from looking at the Pokemon's sprite, but that wasn't working reliably. Until that works, manually entering that data after the rest of the detection is done will work fine.
 
-## Main To-Dos:
-- [X] The `share` screen that creates a link and QR code to this web page with the team's info filled in.
-- [ ] The `copy` screen that exports the data into a PokePaste format.
+## Other Features:
+- Create a link and QR code to quickly share team sheet info with an opponent.
+- Export the data into a PokePaste format.

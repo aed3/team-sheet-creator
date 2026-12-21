@@ -85,20 +85,29 @@ function bytesToTeam(bytes) {
   }
 }
 
-let qrCode = null;
-function setQrCodeAndLink() {
+function createTeamLink() {
   const teamBytes = teamToBytes();
   const base64 = new Uint8Array(teamBytes).toBase64({ alphabet: 'base64url' });
   const url = new URL(location.origin + location.pathname);
   url.searchParams.append('view', base64);
-  document.getElementById('link').textContent = url.href;
+  return url.href;
+}
+
+let qrCode = null;
+function setQrCodeAndLink() {
+  const url = createTeamLink();
+  document.getElementById('link').value = url;
 
   if (!qrCode) {
-    qrCode = new QRCode(document.getElementById('qrcode'), url.href);
+    qrCode = new QRCode(document.getElementById('qrcode'), url);
   }
   else {
-    qrCode.makeCode(url.href);
+    qrCode.makeCode(url);
   }
+}
+
+document.querySelector('#share button').onclick = () => {
+  navigator.clipboard.writeText(createTeamLink());
 }
 
 const URL_TEAM_DATA = new URL(location.href).searchParams.get('view');

@@ -345,3 +345,22 @@ const SPECIES_WITH_FORMS_ONLY = [
   'lycanroc',
   'squawkabilly',
 ];
+
+const PASTE_SPECIES_FORMAT = {
+  "Basculegion-Male": "Basculegion",
+  "Basculegion-Female": "Basculegion-F",
+  "Indeedee-Male": "Indeedee",
+  "Indeedee-Female": "Indeedee-F",
+  "Tatsugiri-Curly": "Tatsugiri",
+  "Meowstic-Male": "Meowstic",
+  "Meowstic-Female": "Meowstic-F",
+  "Vivillon-Meadow": "Vivillon",
+  "Florges-Red": "Florges",
+  "Furfrou-Natural": "Furfrou",
+  "Gourgeist-Medium": "Gourgeist",
+  "Lycanroc-Midday": "Lycanroc",
+  "Toxtricity-Amped": "Toxtricity",
+  "Alcremie-Vanilla-Cream": "Alcremie",
+  "Maushold-Three": "Maushold",
+  "Squawkabilly-Green": "Squawkabilly",
+};
