@@ -19,7 +19,7 @@ body {
   margin: 0;
 
   &.start > * {
-    display: none;
+    display: none !important;
   }
 
   &.stage-0 > :not(.stage-0) {
@@ -57,6 +57,7 @@ footer {
   position: fixed;
   bottom: 5%;
   width: 100%;
+
   @media (min-width: 768px) {
     bottom: 10%;
   }
@@ -335,7 +336,6 @@ footer.stage-2 {
   gap: 5%;
   bottom: 2%;
   left: 5%;
-
 }
 
 .stage-2 {
@@ -394,6 +394,10 @@ main.stage-3 {
     box-shadow: 0px 0px 5px #000;
     background-color: #fff;
     border-radius: 10px;
+
+    @media (max-height: 850px) {
+      bottom: unset;
+    }
   }
 
   &.share #share, &.print #print, &.copy #copy, &.stage-3 #open-sheet {
@@ -422,7 +426,6 @@ main.stage-3 {
 
   h3 {
     font-size: 1.5em;
-    text-decoration: underline;
     float: left;
   }
 
@@ -445,6 +448,10 @@ main.stage-3 {
       &#print-staff {
         float: right;
       }
+    }
+
+    h3 {
+      text-decoration: underline;
     }
 
     input, select {
@@ -497,6 +504,18 @@ main.stage-3 {
     margin-top: 15px;
     resize: none;
     box-sizing: border-box;
+  }
+}
+
+.source-code-link {
+  grid-column: 1 / -1;
+  text-align: center;
+  position: relative;
+  opacity: 50%;
+  top: 16px;
+
+  a, a:visited {
+    color: #fff;
   }
 }
 

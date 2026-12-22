@@ -172,11 +172,12 @@ function setStateChangeEvent(input, kind) {
 function createPokemonElements(stage) {
   const pokemon = document.querySelectorAll(`main.stage-${stage} .pokemon`);
   const base = pokemon.item(0);
-  const parent = base.parentElement;
+  let previous = base;
   for (let i = pokemon.length; i < 6; i++) {
     const newLoadingPokemon = base.cloneNode(true);
     newLoadingPokemon.classList.replace('t0', 't' + i);
-    parent.lastElementChild.after(newLoadingPokemon);
+    previous.after(newLoadingPokemon);
+    previous = newLoadingPokemon;
   }
 
   if (stage === 2) {
